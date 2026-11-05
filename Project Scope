@@ -1,0 +1,50 @@
+Idea: Build a physics-based Python simulation that predicts how much energy an electric car uses, then check it against real EPA data.
+
+How it works:
+
+Input a car. Mass, drag coefficient, frontal area, tire rolling resistance, drivetrain efficiency, battery size.
+Run it through an EPA drive cycle. These are standard speed-vs-time lists (city: UDDS, highway: HWFET).
+Calculate energy used. At each second, compute the force needed to overcome air drag, tire resistance, and acceleration. Force times speed gives power. Add it up over the drive, with some energy returned by regenerative braking.
+Get efficiency and range. Energy per mile, then battery size divided by that gives range.
+Validate. Fetch the EPA’s measured efficiency and range for the same car from the FuelEconomy.gov API and compare to our prediction.
+
+Data:
+
+FuelEconomy.gov API: EPA efficiency and range (our “right answer”)
+EPA drive cycle files: the speed traces we simulate
+Manufacturer specs: car parameters (we’ll need to hunt these down)
+Optional: Argonne D3 dynamometer data for a deeper comparison, if our chosen car is listed
+
+Core goal: Our model predicts energy per mile within a stated error (say 10%) of the EPA value for a handful of EVs on both the city and highway cycles.
+
+Stretch goal: Range over an elevation profile like a mountain pass.
+
+DATA SOURCES
+1. EPA drive cycles (the speed-vs-time inputs)
+
+City (UDDS): https://www.epa.gov/sites/default/files/2015-10/uddscol.txt
+Highway (HWFET): https://www.epa.gov/sites/default/files/2015-10/hwycol.txt
+Aggressive (US06, optional): https://www.epa.gov/system/files/other-files/2025-03/us06col.txt
+Notes: files are tab-delimited, one row per second. Check the header, since EPA’s published tables are in mph and we'll need m/s for the physics.
+
+
+2. FuelEconomy.gov API (the “right answer” to compare against)
+
+Docs and field list: https://www.fueleconomy.gov/feg/ws
+Base URL: https://www.fueleconomy.gov/ws/rest/
+Finding a car’s ID, in order:
+/ws/rest/vehicle/menu/year
+/ws/rest/vehicle/menu/make?year=2024
+/ws/rest/vehicle/menu/model?year=2024&make=Tesla
+/ws/rest/vehicle/menu/options?year=2024&make=Tesla&model=Model 3 (returns the vehicle ID)
+Fields to use:
+cityE, highwayE, combE: electricity use in kWh/100 miles. These are your direct comparison to your model.
+city08, highway08, comb08: MPGe for EVs.
+UCity, UHighway: unadjusted values, closer to a raw cycle simulation. Check whether they’re filled in for EVs.
+evMotor: motor info.
+Range: the docs list rangeA for the second fuel type. Print one EV record first to see which field holds the EPA range.
+
+3. Vehicle parameters (mass, Cd, frontal area, rolling resistance, battery size, drivetrain efficiency)
+
+There is no single API for these. We look them up per car from manufacturer spec sheets, and from D3 test summary sheets if our car is in D3.
+Record the source and date for every number, since it goes in our Provenance section in the final report.
