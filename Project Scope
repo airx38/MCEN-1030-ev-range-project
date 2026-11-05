@@ -2,11 +2,11 @@ Idea: Build a physics-based Python simulation that predicts how much energy an e
 
 How it works:
 
-Input a car. Mass, drag coefficient, frontal area, tire rolling resistance, drivetrain efficiency, battery size.
-Run it through an EPA drive cycle. These are standard speed-vs-time lists (city: UDDS, highway: HWFET).
-Calculate energy used. At each second, compute the force needed to overcome air drag, tire resistance, and acceleration. Force times speed gives power. Add it up over the drive, with some energy returned by regenerative braking.
-Get efficiency and range. Energy per mile, then battery size divided by that gives range.
-Validate. Fetch the EPA’s measured efficiency and range for the same car from the FuelEconomy.gov API and compare to our prediction.
+Collect the data. Download the EPA drive cycles (city: UDDS, highway: HWFET), fetch each real EV’s EPA efficiency and range from the FuelEconomy.gov API, and look up its specs (mass, drag coefficient, frontal area, tire rolling resistance, battery size).
+Build the physics model. At each second of a drive cycle, compute the force needed to overcome air drag, tire resistance, and acceleration. Force times speed gives power. Divide by drivetrain efficiency when driving, and return a fraction of the energy through regenerative braking when slowing down. Add it up over the drive to get energy per mile, then divide battery size by that to get range.
+Calibrate. Drivetrain efficiency and regen fraction aren’t published for most cars, so we fit them so the model matches the EPA values for 2 to 3 real EVs. The leftover error tells us how much to trust the model.
+Validate. Check how well the calibrated model reproduces the EPA efficiency and range on both the city and highway cycles.
+Predict. Enter hypothetical vehicle parameters (for example, 100 kg lighter or a lower drag coefficient) and get predicted efficiency and range. A sensitivity study shows which parameter affects energy use most.
 
 Data:
 
@@ -15,9 +15,8 @@ EPA drive cycle files: the speed traces we simulate
 Manufacturer specs: car parameters (we’ll need to hunt these down)
 Optional: Argonne D3 dynamometer data for a deeper comparison, if our chosen car is listed
 
-Core goal: Our model predicts energy per mile within a stated error (say 10%) of the EPA value for a handful of EVs on both the city and highway cycles.
-
-Stretch goal: Range over an elevation profile like a mountain pass.
+Core goal: A what-if tool that takes hypothetical parameters and outputs energy per mile and range.
+Stretch goal: Sliders or an interactive plot for the what-if tool.
 
 DATA SOURCES
 1. EPA drive cycles (the speed-vs-time inputs)
