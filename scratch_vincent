@@ -1,0 +1,66 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyPk6PAyTnCJI6EBLkMK3SuT",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/airx38/MCEN-1030-ev-range-project/blob/main/scratch_vincent\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 2,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "-2t7-aeSH5Ma",
+        "outputId": "ffdedf64-68e7-496e-eedd-f742c3a6e24e"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "1370 0 1369\n",
+            "distance (miles): 7.45038888888889\n"
+          ]
+        }
+      ],
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "MPH_TO_MPS = 0.44704\n",
+        "\n",
+        "def load_cycle(path):\n",
+        "    df = pd.read_csv(path, sep=\"\\t\", skiprows=2, header=None,\n",
+        "                     names=[\"time_s\", \"speed_mph\"])\n",
+        "    df[\"speed_mps\"] = df[\"speed_mph\"] * MPH_TO_MPS\n",
+        "    return df[\"time_s\"].to_numpy(), df[\"speed_mps\"].to_numpy()\n",
+        "\n",
+        "t, v = load_cycle(\"https://www.epa.gov/sites/default/files/2015-10/uddscol.txt\")\n",
+        "print(len(v), t[0], t[-1])\n",
+        "print(\"distance (miles):\", v.sum() / 1609.344)"
+      ]
+    }
+  ]
+}
