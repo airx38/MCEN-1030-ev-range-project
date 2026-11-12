@@ -1,0 +1,13 @@
+[drag]
+F = C * A * (p * V^2)/2
+F = force of drag
+C = drag coeffcient
+A = frontal area
+p = air density
+V = velocity
+
+[motor electric power to torque]
+P = (2 * pi * W)/60 * T
+p = output power in watts
+W = RPM
+T = torque
