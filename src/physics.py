@@ -14,3 +14,6 @@ def simulate(v, dt, mass, cd, area, crr, eta_drive, regen_frac):
     kwh = np.sum(p_batt) * dt / 3.6e6
     miles = np.sum(v) * dt / 1609.344
     return kwh / miles
+    
+def range_miles(battery_kwh, kwh_per_mile):
+    return battery_kwh / kwh_per_mile
