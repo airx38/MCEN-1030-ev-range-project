@@ -42,7 +42,7 @@ At each second of a drive cycle the model computes air drag, rolling resistance,
 | Model Y LR AWD | -5.0% | -0.2% |
 | Rivian R1S | +1.5% | +2.5% |
 | Ioniq 5 | +6.7% | -4.5% |
-| **Chevrolet Bolt (held out)** | **+0.7%** | **+5.0%** |
+| **Chevrolet Bolt (held out to test against)** | **+0.7%** | **+5.0%** |
 
 ## Limitations
 - Compared against EPA *unadjusted* values, so ranges exceed EPA label ranges.
