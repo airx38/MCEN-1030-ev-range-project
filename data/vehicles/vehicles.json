@@ -4,51 +4,51 @@
       "name": "2023 Tesla Model 3 Long Range AWD",
       "epa_id": 46204,
       "role": "calibration",
-      "mass_kg": {"value": 1704.76, "source": "FILL IN", "date": "FILL IN"},
-      "cd": {"value": 0.22, "source": "FILL IN", "date": "FILL IN"},
-      "area_m2": {"value": 2.2636, "source": "0.85 x width x height (estimate)", "date": "FILL IN"},
-      "crr": {"value": 0.009, "source": "assumed typical value", "date": "FILL IN"},
-      "battery_kwh": {"value": 75, "source": "FILL IN", "date": "FILL IN"}
+      "mass_kg": {"value": 1704.76, "source": "www.edmunds.com", "date": 12/02/2026"},
+      "cd": {"value": 0.22, "source": "wikipedia.org", "date": 12/02/2026"},
+      "area_m2": {"value": 2.2636, "source": "0.85 x width x height (estimate)", "date": 12/02/2026"},
+      "crr": {"value": 0.009, "source": "assumed typical value", "date": 12/02/2026"},
+      "battery_kwh": {"value": 75, "source": "wikipedia.org", "date": 12/02/2026"}
     },
     {
       "name": "2023 Tesla Model Y Long Range AWD",
       "epa_id": 46212,
       "role": "calibration",
-      "mass_kg": {"value": 1883.90, "source": "FILL IN", "date": "FILL IN"},
-      "cd": {"value": 0.23, "source": "FILL IN", "date": "FILL IN"},
-      "area_m2": {"value": 2.6533, "source": "0.85 x width x height (estimate)", "date": "FILL IN"},
-      "crr": {"value": 0.009, "source": "assumed typical value", "date": "FILL IN"},
-      "battery_kwh": {"value": 75, "source": "FILL IN", "date": "FILL IN"}
+      "mass_kg": {"value": 1883.90, "source": "edmunds.com", "date": 12/02/2026"},
+      "cd": {"value": 0.23, "source": "wikipedia.org", "date": 12/02/2026"},
+      "area_m2": {"value": 2.6533, "source": "0.85 x width x height (estimate)", "date": 12/02/2026"},
+      "crr": {"value": 0.009, "source": "assumed typical value", "date": 12/02/2026"},
+      "battery_kwh": {"value": 75, "source": "wikipedia.org", "date": 12/02/2026"}
     },
     {
-      "name": "Rivian R1S Explore 4dr SUV AWD (year: FILL IN)",
+      "name": "2022 Rivian R1S Explore 4dr SUV AWD",
       "epa_id": 44461,
       "role": "calibration",
-      "mass_kg": {"value": 3205.44, "source": "FILL IN", "date": "FILL IN"},
-      "cd": {"value": 0.29, "source": "FILL IN", "date": "FILL IN"},
-      "area_m2": {"value": 3.4675, "source": "0.85 x width x height (estimate)", "date": "FILL IN"},
-      "crr": {"value": 0.009, "source": "assumed typical value", "date": "FILL IN"},
-      "battery_kwh": {"value": 106, "source": "FILL IN", "date": "FILL IN"}
+      "mass_kg": {"value": 3205.44, "source": "wikipedia.org", "date": 12/02/2026"},
+      "cd": {"value": 0.29, "source": "rounded from sources saying both 0.28 and 0.30", "date": 12/02/2026"},
+      "area_m2": {"value": 3.4675, "source": "0.85 x width x height (estimate)", "date": 12/02/2026"},
+      "crr": {"value": 0.009, "source": "assumed typical value", "date": 12/02/2026"},
+      "battery_kwh": {"value": 106, "source": "rivian.com", "date": 12/02/2026"}
     },
     {
       "name": "2022 Hyundai Ioniq 5 SE Standard Range RWD",
       "epa_id": 44924,
       "role": "calibration",
-      "mass_kg": {"value": 1799.55, "source": "FILL IN", "date": "FILL IN"},
-      "cd": {"value": 0.28, "source": "FILL IN", "date": "FILL IN"},
-      "area_m2": {"value": 2.5704, "source": "0.85 x width x height (estimate)", "date": "FILL IN"},
-      "crr": {"value": 0.009, "source": "assumed typical value", "date": "FILL IN"},
-      "battery_kwh": {"value": 58, "source": "FILL IN", "date": "FILL IN"}
+      "mass_kg": {"value": 1799.55, "source": "edmunds.com", "date": 12/02/2026"},
+      "cd": {"value": 0.28, "source": "hyundaimotorgroup.com", "date": 12/02/2026"},
+      "area_m2": {"value": 2.5704, "source": "0.85 x width x height (estimate)", "date": 12/02/2026"},
+      "crr": {"value": 0.009, "source": "assumed typical value", "date": 12/02/2026"},
+      "battery_kwh": {"value": 58, "source": "wikipedia.org", "date": 12/02/2026"}
     },
     {
-      "name": "Chevrolet Bolt (year and version: FILL IN)",
+      "name": "2023 Chevrolet Bolt 2LT 4dr Hatchback",
       "epa_id": 43955,
       "role": "validation",
-      "mass_kg": {"value": 1615.87, "source": "FILL IN", "date": "FILL IN"},
-      "cd": {"value": 0.30, "source": "FILL IN", "date": "FILL IN"},
-      "area_m2": {"value": 2.4424, "source": "0.85 x width x height (estimate)", "date": "FILL IN"},
-      "crr": {"value": 0.009, "source": "assumed typical value", "date": "FILL IN"},
-      "battery_kwh": {"value": 65, "source": "FILL IN", "date": "FILL IN"}
+      "mass_kg": {"value": 1615.87, "source": "edmunds.com", "date": 12/02/2026"},
+      "cd": {"value": 0.30, "source": "wikipedia.org", "date": 12/02/2026"},
+      "area_m2": {"value": 2.4424, "source": "0.85 x width x height (estimate)", "date": 12/02/2026"},
+      "crr": {"value": 0.009, "source": "assumed typical value", "date": 12/02/2026"},
+      "battery_kwh": {"value": 65, "source": "wikipedia.org", "date": 12/02/2026"}
     }
   ]
 }
